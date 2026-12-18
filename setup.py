@@ -5,12 +5,10 @@
 from setuptools import setup
 import re
 import os
-import io
 from configparser import ConfigParser
 
-MODULE = 'account_co_pyme'
+MODULE = 'account_co'
 PREFIX = 'trytonpsk'
-MODULE2PREFIX = {}
 
 
 def read(fname):
@@ -53,7 +51,6 @@ for dep in info.get('depends', []):
         requires.append(get_require_version('trytond_%s' % dep))
 requires.append(get_require_version('trytond'))
 
-tests_require = [get_require_version('proteus')]
 dependency_links = []
 if minor_version % 2:
     # Add development index for testing with proteus
@@ -61,21 +58,21 @@ if minor_version % 2:
 
 setup(name=name,
     version=version,
-    description='Tryton module for add analytic account to voucher model',
-    long_description=read('README'),
+    description='Plan Unico de Cuentas for Colombia',
+    long_description=read('README.md'),
+    long_description_content_type='text/markdown',
     author='Presik Technologies',
     author_email='gerente@presik.com',
-    url='http://www.presik.com/',
-    download_url="https://bitbucket.org/presik/%s" % name,
+    url='https://github.com/figowitz1/tryton_account_co',
+    download_url='https://github.com/figowitz1/tryton_account_co',
     keywords='tryton %s' % MODULE,
     package_dir={'trytond.modules.%s' % MODULE: '.'},
     packages=[
         'trytond.modules.%s' % MODULE,
-        'trytond.modules.%s.tests' % MODULE,
         ],
     package_data={
         'trytond.modules.%s' % MODULE: (info.get('xml', [])
-            + ['tryton.cfg', 'view/*.xml', 'locale/*.po']),
+            + ['tryton.cfg', '*.xml', 'view/*.xml', 'locale/*.po']),
         },
     classifiers=[
         'Development Status :: 5 - Production/Stable',
@@ -97,14 +94,11 @@ setup(name=name,
         'Topic :: Office/Business :: Financial :: Accounting',
         ],
     license='GPL-3',
-    install_requires=None,
+    install_requires=requires,
     dependency_links=dependency_links,
     zip_safe=False,
     entry_points="""
     [trytond.modules]
     %s = trytond.modules.%s
     """ % (MODULE, MODULE),
-    test_suite='tests',
-    test_loader='trytond.test_loader:Loader',
-    tests_require=tests_require,
     )
